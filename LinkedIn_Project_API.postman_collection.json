@@ -1,0 +1,287 @@
+{
+	"info": {
+		"name": "LinkedIn Project API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "API collection for LinkedIn microservices project"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api/v1"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "1. Sign Up",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@test.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/auth/signup",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "2. Sign Up (Second User)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Jane Smith\",\n    \"email\": \"jane@test.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/auth/signup",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "3. Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Auto-save token to collection variable",
+									"var token = pm.response.text();",
+									"pm.collectionVariables.set('token', token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@test.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "3. Login (Second User)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Auto-save token to collection variable",
+									"var token = pm.response.text();",
+									"pm.collectionVariables.set('token', token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"jane@test.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "auth", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Posts",
+			"item": [
+				{
+					"name": "4. Create Post (with image)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "post",
+									"value": "{\n    \"content\": \"My first LinkedIn post!\"\n}",
+									"contentType": "application/json",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/core",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "core"]
+						}
+					}
+				},
+				{
+					"name": "5. Get Post by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/posts/core/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "core", "1"]
+						}
+					}
+				},
+				{
+					"name": "6. Get All Posts of User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/posts/core/users/1/allPosts",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "core", "users", "1", "allPosts"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Connections",
+			"item": [
+				{
+					"name": "7. Send Connection Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/connections/core/request/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["connections", "core", "request", "2"]
+						}
+					}
+				},
+				{
+					"name": "8. Accept Connection Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/connections/core/accept/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["connections", "core", "accept", "1"]
+						}
+					}
+				},
+				{
+					"name": "9. Get First Degree Connections",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/connections/core/1/first-degree",
+							"host": ["{{baseUrl}}"],
+							"path": ["connections", "core", "1", "first-degree"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "10. Get Notifications of User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9040/notifications/core/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9040",
+							"path": [
+								"notifications",
+								"core",
+								"2"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
