@@ -1,8 +1,8 @@
 {
 	"info": {
-		"name": "LinkedIn Project API",
+		"name": "X-Connect API",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"description": "API collection for LinkedIn microservices project"
+		"description": "API collection for X-Connect microservices project"
 	},
 	"variable": [
 		{
